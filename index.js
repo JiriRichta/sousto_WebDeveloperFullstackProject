@@ -200,14 +200,16 @@ app.get('/admin', async (req, res, next) => {
   }
 });
 
-// Vykreslí sdílený formulář pro nové i upravované jídlo
-const renderItemForm = async (res, options) => {
+// Vykreslí sdílený formulář pro nové jídlo (itemId = null) i pro úpravu existujícího
+const renderItemForm = async (res, itemId, values, errors) => {
   const categories = await getCategories();
-  const status = Object.keys(options.errors).length > 0 ? 400 : 200;
+  const status = Object.keys(errors).length > 0 ? 400 : 200;
   res.status(status).render('item-form', {
-    title: options.itemId ? 'Upravit jídlo — SOUSTO' : 'Nové jídlo — SOUSTO',
-    categories,
-    ...options
+    title: itemId ? 'Upravit jídlo — SOUSTO' : 'Nové jídlo — SOUSTO',
+    itemId,
+    values,
+    errors,
+    categories
   });
 };
 
@@ -216,7 +218,7 @@ const checkItem = async (body) => {
   const checked = validateItem(body ?? {});
   if (!checked.errors.category_id) {
     const result = await pool.query('SELECT id FROM categories WHERE id = $1', [checked.data.categoryId]);
-    if (result.rowCount === 0) {
+    if (result.rows.length === 0) {
       checked.errors.category_id = categoryError;
     }
   }
@@ -226,7 +228,7 @@ const checkItem = async (body) => {
 app.get('/admin/items/new', async (req, res, next) => {
   try {
     const values = { name: '', description: '', price: '', category_id: '' };
-    await renderItemForm(res, { itemId: null, values, errors: {} });
+    await renderItemForm(res, null, values, {});
   } catch (err) {
     next(err);
   }
@@ -236,7 +238,7 @@ app.post('/admin/items/new', async (req, res, next) => {
   try {
     const { values, data, errors } = await checkItem(req.body);
     if (Object.keys(errors).length > 0) {
-      return await renderItemForm(res, { itemId: null, values, errors });
+      return await renderItemForm(res, null, values, errors);
     }
 
     await pool.query(
@@ -271,7 +273,7 @@ app.get('/admin/items/:id/edit', async (req, res, next) => {
       price: formatPriceInput(item.price),
       category_id: item.category_id === null ? '' : String(item.category_id)
     };
-    await renderItemForm(res, { itemId: id, values, errors: {} });
+    await renderItemForm(res, id, values, {});
   } catch (err) {
     next(err);
   }
@@ -285,13 +287,13 @@ app.post('/admin/items/:id/edit', async (req, res, next) => {
 
   try {
     const exists = await pool.query('SELECT id FROM menu_items WHERE id = $1', [id]);
-    if (exists.rowCount === 0) {
+    if (exists.rows.length === 0) {
       return next(createError(404, 'Jídlo neexistuje.'));
     }
 
     const { values, data, errors } = await checkItem(req.body);
     if (Object.keys(errors).length > 0) {
-      return await renderItemForm(res, { itemId: id, values, errors });
+      return await renderItemForm(res, id, values, errors);
     }
 
     const result = await pool.query(
