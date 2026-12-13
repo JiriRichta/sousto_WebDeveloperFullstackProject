@@ -66,6 +66,9 @@ export const parseId = (value) => {
   return id <= 2147483647 ? id : null;
 };
 
+// Chyba pole Kategorie (používá ji validateItem i kontrola existence kategorie v index.js)
+export const categoryError = { message: 'Vyber kategorii ze seznamu.', summary: 'Není vybraná kategorie.' };
+
 // Kontrola formuláře jídla. Vrací očištěná data a chyby po polích.
 // Existenci kategorie v DB ověřuje až route (tady se do DB nesahá).
 export const validateItem = (body) => {
@@ -94,7 +97,7 @@ export const validateItem = (body) => {
   }
 
   if (categoryId === null) {
-    errors.category_id = { message: 'Vyber kategorii ze seznamu.', summary: 'Není vybraná kategorie.' };
+    errors.category_id = categoryError;
   }
 
   return {

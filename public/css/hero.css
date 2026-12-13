@@ -5,8 +5,8 @@
   isolation: isolate;
   overflow: hidden;
   min-height: clamp(600px, 54vw, 860px);
-  background: #191919;
-  color: #F5F1E8;
+  background: var(--ink);
+  color: var(--cream);
 }
 .hv__video {
   position: absolute;
@@ -52,13 +52,13 @@
   transform-origin: left center;
 }
 .hv__bar {
-  background: #F5F1E8;
-  color: #191919;
+  background: var(--cream);
+  color: var(--ink);
   padding: .02em .16em 0;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.hv__title em { font-style: normal; color: #FF1A40; }
+.hv__title em { font-style: normal; color: var(--red); }
 .hv__sub {
   margin: 22px 0 0 18px;
   transform: rotate(1.2deg);
@@ -79,7 +79,7 @@
   margin-block: auto;
 }
 .hv__cta .btn { z-index: 1; }
-.hv__arrow { flex: none; overflow: visible; color: #FF1A40; }
+.hv__arrow { flex: none; overflow: visible; color: var(--red); }
 .hv__arrow path {
   fill: none;
   stroke: currentColor;
@@ -109,8 +109,6 @@
 .hv__cta:has(.btn:focus-visible) .hv__arrow--a { animation: poke-a .6s cubic-bezier(.3, .8, .3, 1.2); }
 .hv__cta:has(.btn:hover) .hv__arrow--b,
 .hv__cta:has(.btn:focus-visible) .hv__arrow--b { animation: poke-b .6s cubic-bezier(.3, .8, .3, 1.2) .06s; }
-.hv .btn--primary { border-color: #FF1A40; color: #191919; }
-.hv .btn--primary:hover { box-shadow: 3px 3px 0 #F5F1E8; }
 
 @media (max-width: 860px) {
   .hv { min-height: 640px; }

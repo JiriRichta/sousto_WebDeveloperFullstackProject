@@ -13,6 +13,7 @@ import {
   twoDigits,
   parseId,
   validateItem,
+  categoryError,
   createError
 } from './helpers.js';
 
@@ -170,6 +171,7 @@ app.post('/logout', (req, res, next) => {
 app.use('/admin', requireAdmin);
 
 // Texty hlášek po redirectu. Z URL se bere jen klíč, text je pevně daný.
+// Object.hasOwn: platí jen tyto tři klíče, ne vestavěné vlastnosti objektu (např. "constructor").
 const flashMessages = {
   pridano: 'Jídlo bylo přidáno.',
   ulozeno: 'Jídlo bylo uloženo.',
@@ -191,7 +193,7 @@ app.get('/admin', async (req, res, next) => {
       title: 'Administrace — SOUSTO',
       items,
       categoryCount,
-      flash: flashMessages[req.query.ok] || null
+      flash: Object.hasOwn(flashMessages, req.query.ok) ? flashMessages[req.query.ok] : null
     });
   } catch (err) {
     next(err);
@@ -215,7 +217,7 @@ const checkItem = async (body) => {
   if (!checked.errors.category_id) {
     const result = await pool.query('SELECT id FROM categories WHERE id = $1', [checked.data.categoryId]);
     if (result.rowCount === 0) {
-      checked.errors.category_id = { message: 'Vyber kategorii ze seznamu.', summary: 'Není vybraná kategorie.' };
+      checked.errors.category_id = categoryError;
     }
   }
   return checked;
