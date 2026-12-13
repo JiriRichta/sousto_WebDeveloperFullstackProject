@@ -2,7 +2,11 @@
 
 ## SOUSTO — správa menu bistra
 
-Ahoj Davide, dle zadání pro závěrečný projekt kurzu ENGETO Web Developer (Full-stack) jsem vytvořil web a webovou aplikaci pro fiktivní bistro SOUSTO: veřejná část zobrazuje jídelní lístek podle kategorií a administrátor po přihlášení spravuje jídla - odkaz na administraci je v patičce. Pojal jsem to nakonec trochu zeširoka a pohrál si i s brandingem a design systemem. Doufám že jsem moc neutekl od zadání a hlavně splnil jeho povinné části. Níže stručná projektová dokumentace.
+Ahoj Davide, dle zadání pro závěrečný projekt kurzu ENGETO Web Developer (Full-stack) jsem vytvořil web a webovou aplikaci pro fiktivní bistro SOUSTO: veřejná část zobrazuje jídelní lístek podle kategorií a administrátor po přihlášení spravuje jídla - odkaz na administraci je v patičce. Pojal jsem to nakonec trochu zeširoka a pohrál si i s brandingem a design systemem. Doufám že jsem moc neutekl od zadání a hlavně splnil jeho povinné části. 
+
+Při tvorbě projektu jsem využíval také AI nástroje. Pracoval jsem s nimi postupně při návrhu, tvorbě jednotlivých částí, hledání chyb a následném zjednodušování kódu. Snažil jsem se přitom jednotlivým postupům rozumět a nepřebírat automaticky všechno, co mi AI nabídla. Musím ale přiznat, že některé její návrhy a opravy mého kódu byly jednoduše lepší než moje původní řešení, a proto jsem je nakonec rád přijal. Zároveň jsem se snažil využít i zkušenosti, které jsem získal v práci na dalších vlastních projektech.
+
+Níže stručná projektová dokumentace.
 
 ## Funkce
 - úvodní stránka s kategoriemi jídel
