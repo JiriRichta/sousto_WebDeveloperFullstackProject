@@ -119,13 +119,12 @@ button { font: inherit; }
 
 /* ---------- Podklad pro kresbu (náhled kategorie na homepage) ---------- */
 .ph {
-  position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
   background: var(--cream-2);
 }
-.ph__art { width: 74%; max-width: 560px; height: auto; }
+.ph__art { max-width: 560px; height: auto; }
 
 /* ---------- Header ---------- */
 .site-header {
