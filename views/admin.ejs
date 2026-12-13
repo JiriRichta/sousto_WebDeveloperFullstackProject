@@ -1,0 +1,76 @@
+<%- include('partials/head') %>
+<%- include('partials/admin-bar') %>
+
+<main class="wrap adm">
+  <% if (flash) { %>
+    <div class="alert alert--ok" role="status">
+      <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 L6 12 L14 4" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg>
+      <p class="alert__title"><%= flash %></p>
+    </div>
+  <% } %>
+
+  <div class="adm__head">
+    <div>
+      <p class="eyebrow">Administrace</p>
+      <h1 class="display adm__title">Jídelní lístek</h1>
+      <p class="adm__meta"><%= pluralizeDishes(items.length) %> v <%= categoryCount %> <%= categoryCount === 1 ? 'kategorii' : 'kategoriích' %></p>
+    </div>
+    <a class="btn btn--primary" href="/admin/items/new"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 V13 M1 7 H13" stroke="currentColor" stroke-width="2.4"></path></svg>Přidat jídlo</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="adm-table">
+      <caption class="sr-only">Všechna jídla ze všech kategorií</caption>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Jídlo</th>
+          <th scope="col">Kategorie</th>
+          <th scope="col" class="num">Cena</th>
+          <th scope="col" class="num">Akce</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach((item) => { %>
+          <tr>
+            <td class="id" data-label="ID"><%= item.id %></td>
+            <td>
+              <p class="adm-table__name"><%= item.name %></p>
+              <p class="adm-table__desc"><%= item.description || 'Bez popisu.' %></p>
+            </td>
+            <td data-label="Kategorie"><span class="tag"><%= item.category_name || 'Bez kategorie' %></span></td>
+            <td class="num" data-label="Cena"><%= formatPrice(item.price) %></td>
+            <td>
+              <div class="actions">
+                <a class="btn btn--sm" href="/admin/items/<%= item.id %>/edit">Upravit<span class="sr-only"> <%= item.name %></span></a>
+                <%# Mazání je POST. script.js před odesláním ukáže potvrzovací dialog; bez JS se formulář odešle rovnou. %>
+                <form class="delete-form" method="post" action="/admin/items/<%= item.id %>/delete"
+                  data-name="<%= item.name %>"
+                  data-meta="<%= item.category_name || 'Bez kategorie' %> · <%= formatPrice(item.price) %>">
+                  <button class="btn btn--sm btn--white" type="submit">Smazat<span class="sr-only"> <%= item.name %></span></button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<dialog class="dialog" id="delete-dialog" aria-labelledby="smazat-title">
+  <p class="eyebrow">Potvrzení</p>
+  <h2 class="display dialog__title" id="smazat-title">Smazat jídlo?</h2>
+  <p>Jídlo zmizí z veřejného menu i z administrace. Tuto akci nejde vrátit.</p>
+  <div class="dialog__item">
+    <p class="adm-table__name" data-dialog-name></p>
+    <p class="adm-table__desc" data-dialog-meta></p>
+  </div>
+  <div class="dialog__actions">
+    <button class="btn" type="button" data-dialog-cancel>Ne, ponechat</button>
+    <button class="btn btn--primary" type="button" data-dialog-confirm>Ano, smazat</button>
+  </div>
+</dialog>
+
+</body>
+</html>

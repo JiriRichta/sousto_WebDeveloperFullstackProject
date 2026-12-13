@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<%# Chybová stránka není v návrhu; použit vzor prázdného stavu (DESIGN_HANDOFF §5.7) %>
+<main class="wrap errpage">
+  <div class="empty">
+    <p class="eyebrow">Chyba <%= status %></p>
+    <h1 class="display empty__title"><%= heading %></h1>
+    <p class="empty__text"><%= text %></p>
+    <a class="btn btn--ink" href="/">Zpět na úvod <%- include('partials/arrow') %></a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

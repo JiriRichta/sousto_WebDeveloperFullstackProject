@@ -1,0 +1,87 @@
+<%- include('partials/head') %>
+<%- include('partials/admin-bar') %>
+
+<%
+  // Stejná šablona pro nové i upravované jídlo: liší se adresou a texty
+  const isEdit = itemId !== null;
+  const action = isEdit ? `/admin/items/${itemId}/edit` : '/admin/items/new';
+  const fieldIds = { name: 'f-nazev', price: 'f-cena', category_id: 'f-kategorie' };
+  const errorKeys = Object.keys(errors);
+%>
+
+<main class="wrap adm adm--narrow">
+  <a class="crumb" href="/admin"><svg width="22" height="14" viewBox="0 0 44 26" aria-hidden="true"><path d="M42 13 H4 M16 2 L3 13 L16 24" fill="none" stroke="currentColor" stroke-width="3"></path></svg>Zpět na přehled</a>
+  <div class="adm__head">
+    <div>
+      <p class="eyebrow"><%= isEdit ? `Úprava · ID ${itemId}` : 'Nová položka' %></p>
+      <h1 class="display adm__title"><%= isEdit ? 'Upravit jídlo' : 'Nové jídlo' %></h1>
+      <p class="adm__meta">Pole označená „povinné“ musí být vyplněná.</p>
+    </div>
+  </div>
+
+  <% if (errorKeys.length > 0) { %>
+    <div class="alert" role="alert">
+      <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M8 4 V9 M8 11 V12" stroke="currentColor" stroke-width="2"></path></svg>
+      <div>
+        <p class="alert__title">Jídlo se neuložilo. Oprav prosím zvýrazněná pole.</p>
+        <ul>
+          <% errorKeys.forEach((key) => { %>
+            <li><a href="#<%= fieldIds[key] %>"><%= errors[key].summary %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  <% } %>
+
+  <%# novalidate: kontrolu dělá server, aby hlášky vypadaly všude stejně %>
+  <form method="post" action="<%= action %>" novalidate>
+    <div class="field<%= errors.name ? ' has-error' : '' %>">
+      <label class="field__label" for="f-nazev">Název jídla <span class="field__opt">povinné</span></label>
+      <input class="input" id="f-nazev" name="name" type="text" maxlength="150" required value="<%= values.name %>"
+        aria-describedby="<%= errors.name ? 'f-nazev-err ' : '' %>f-nazev-hint" <% if (errors.name) { %>aria-invalid="true"<% } %>>
+      <% if (errors.name) { %>
+        <p class="err" id="f-nazev-err"><%- include('partials/error-icon') %><%= errors.name.message %></p>
+      <% } %>
+      <p class="hint" id="f-nazev-hint">Nejvýše 150 znaků.</p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="f-popis">Popis <span class="field__opt">nepovinné</span></label>
+      <textarea class="input" id="f-popis" name="description" rows="4"><%= values.description %></textarea>
+    </div>
+
+    <div class="field-row">
+      <div class="field<%= errors.price ? ' has-error' : '' %>">
+        <label class="field__label" for="f-cena">Cena v Kč <span class="field__opt">povinné</span></label>
+        <input class="input" id="f-cena" name="price" type="text" inputmode="decimal" required value="<%= values.price %>"
+          aria-describedby="<%= errors.price ? 'f-cena-err ' : '' %>f-cena-hint" <% if (errors.price) { %>aria-invalid="true"<% } %>>
+        <% if (errors.price) { %>
+          <p class="err" id="f-cena-err"><%- include('partials/error-icon') %><%= errors.price.message %></p>
+        <% } %>
+        <p class="hint" id="f-cena-hint">Např. 189 nebo 189,50.</p>
+      </div>
+
+      <div class="field<%= errors.category_id ? ' has-error' : '' %>">
+        <label class="field__label" for="f-kategorie">Kategorie <span class="field__opt">povinné</span></label>
+        <select class="input" id="f-kategorie" name="category_id" required
+          <% if (errors.category_id) { %>aria-invalid="true" aria-describedby="f-kategorie-err"<% } %>>
+          <option value="">Vyber kategorii</option>
+          <% categories.forEach((category) => { %>
+            <option value="<%= category.id %>" <% if (String(category.id) === values.category_id) { %>selected<% } %>><%= category.name %></option>
+          <% }) %>
+        </select>
+        <% if (errors.category_id) { %>
+          <p class="err" id="f-kategorie-err"><%- include('partials/error-icon') %><%= errors.category_id.message %></p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn--ink" type="submit"><%= isEdit ? 'Uložit změny' : 'Přidat jídlo' %></button>
+      <a class="link" href="/admin">Zrušit</a>
+    </div>
+  </form>
+</main>
+
+</body>
+</html>

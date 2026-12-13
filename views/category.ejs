@@ -1,0 +1,60 @@
+<%- include('partials/head') %>
+<%- include('partials/header', { activeNav: 'menu' }) %>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Zpět">
+    <a class="crumb" href="/#menu"><svg width="22" height="14" viewBox="0 0 44 26" aria-hidden="true"><path d="M42 13 H4 M16 2 L3 13 L16 24" fill="none" stroke="currentColor" stroke-width="3"></path></svg>Zpět na menu</a>
+  </nav>
+
+  <div class="catpage">
+    <div class="catpage__side">
+      <div class="catpage__label">
+        <p class="eyebrow">Kategorie <%= twoDigits(position) %> / <%= twoDigits(categories.length) %></p>
+        <img class="catpage__art" src="<%= art %>" alt="">
+      </div>
+      <h1 class="display catpage__title"><%= category.name %></h1>
+      <p class="catpage__count"><%= items.length === 0 ? 'Žádná jídla' : pluralizeDishes(items.length) %></p>
+      <% if (photo) { %>
+        <img class="catpage__photo" src="<%= photo.src %>" alt="<%= photo.alt %>">
+      <% } %>
+    </div>
+
+    <div class="catpage__main">
+      <nav class="catnav" aria-label="Kategorie menu">
+        <% categories.forEach((item) => { %>
+          <a class="chip" href="/menu/<%= item.id %>" <% if (item.id === category.id) { %>aria-current="page"<% } %>><%= item.name %></a>
+        <% }) %>
+      </nav>
+
+      <% if (items.length === 0) { %>
+        <div class="empty">
+          <p class="display empty__title">Zatím prázdno.</p>
+          <p class="empty__text">V této kategorii teď nic nevaříme. Mrkni do jiné, nebo se stav později.</p>
+        </div>
+      <% } else { %>
+        <ul class="dishes">
+          <% items.forEach((item) => { %>
+            <li class="dish">
+              <div class="dish__head">
+                <h2 class="dish__name"><%= item.name %></h2>
+                <span class="dish__fill" aria-hidden="true"></span>
+                <span class="dish__price"><%= formatPrice(item.price) %></span>
+              </div>
+              <p class="dish__desc"><%= item.description || 'Bez popisu.' %></p>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <a class="catpage__next" href="/menu/<%= nextCategory.id %>">
+        <span class="catpage__next-text">
+          <span class="eyebrow">Další kategorie</span>
+          <span class="display"><%= nextCategory.name %></span>
+        </span>
+        <svg width="56" height="32" viewBox="0 0 44 26" aria-hidden="true"><path d="M2 13 H40 M28 2 L41 13 L28 24" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

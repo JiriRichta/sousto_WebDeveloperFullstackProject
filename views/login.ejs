@@ -1,0 +1,44 @@
+<%- include('partials/head') %>
+
+<div class="auth">
+  <aside class="auth__panel on-ink">
+    <a class="logo" href="/" aria-label="SOUSTO — zpět na web"><img src="/assets/brand/logo.svg" alt="SOUSTO" width="103" height="40"></a>
+    <img class="auth__symbol" src="/assets/brand/symbol.svg" alt="">
+    <p class="display auth__claim">Administrace jídelního lístku.</p>
+  </aside>
+
+  <main class="auth__main">
+    <div class="auth__form">
+      <p class="eyebrow">SOUSTO · admin</p>
+      <h1 class="display auth__title">Přihlášení</h1>
+      <p class="auth__sub">Přístup pouze pro správce bistra. Registrace není k dispozici.</p>
+
+      <% if (error) { %>
+        <%# Obecná hláška: neprozrazuje, zda je špatně e-mail, nebo heslo %>
+        <div class="alert" role="alert">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M8 4 V9 M8 11 V12" stroke="currentColor" stroke-width="2"></path></svg>
+          <div>
+            <p class="alert__title">Nesprávný e-mail nebo heslo.</p>
+            <p class="alert__text">Zkontroluj údaje a zkus to znovu.</p>
+          </div>
+        </div>
+      <% } %>
+
+      <form method="post" action="/login">
+        <div class="field">
+          <label class="field__label" for="login-email">E-mail</label>
+          <input class="input" id="login-email" name="email" type="email" autocomplete="username" required value="<%= email %>">
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-heslo">Heslo</label>
+          <input class="input" id="login-heslo" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Přihlásit se</button>
+      </form>
+      <p class="auth__back"><a class="link" href="/">← Zpět na web</a></p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

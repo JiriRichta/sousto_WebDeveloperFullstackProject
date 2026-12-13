@@ -1,0 +1,13 @@
+<header class="adm-bar on-ink">
+  <div class="wrap adm-bar__in">
+    <a class="adm-brand" href="/admin"><img src="/assets/brand/symbol.svg" alt="" width="24" height="34">Sousto admin</a>
+    <nav class="adm-bar__nav" aria-label="Administrace">
+      <a class="adm-link" href="/">Zobrazit web</a>
+      <span class="adm-bar__user"><%= admin.email %></span>
+      <%# Odhlášení mění stav (ruší session), proto POST formulář, ne odkaz %>
+      <form method="post" action="/logout">
+        <button class="btn btn--sm" type="submit">Odhlásit</button>
+      </form>
+    </nav>
+  </div>
+</header>
