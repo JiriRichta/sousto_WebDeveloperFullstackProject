@@ -21,8 +21,8 @@
 
     <div class="catpage__main">
       <nav class="catnav" aria-label="Kategorie menu">
-        <% categories.forEach((item) => { %>
-          <a class="chip" href="/menu/<%= item.id %>" <% if (item.id === category.id) { %>aria-current="page"<% } %>><%= item.name %></a>
+        <% categories.forEach((navCategory) => { %>
+          <a class="chip" href="/menu/<%= navCategory.id %>" <% if (navCategory.id === category.id) { %>aria-current="page"<% } %>><%= navCategory.name %></a>
         <% }) %>
       </nav>
 

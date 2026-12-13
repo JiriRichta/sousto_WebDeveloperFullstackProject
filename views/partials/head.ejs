@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
-  <% if (typeof withHero !== 'undefined' && withHero) { %>
+  <% if (locals.withHero) { %>
     <link rel="stylesheet" href="/css/hero.css">
   <% } %>
   <%# Skript je v <head> záměrně: hned přidá třídu .js (bez probliknutí mobilního menu), zbytek čeká na DOMContentLoaded %>

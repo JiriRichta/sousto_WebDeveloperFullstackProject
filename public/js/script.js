@@ -72,7 +72,7 @@ const setupDeleteDialog = () => {
 
   const nameElement = dialog.querySelector('[data-dialog-name]');
   const metaElement = dialog.querySelector('[data-dialog-meta]');
-  let formToSubmit = null;
+  let formToSubmit = null; // formulář jídla, jehož smazání se právě potvrzuje
 
   forms.forEach((form) => {
     form.addEventListener('submit', (event) => {
@@ -88,14 +88,9 @@ const setupDeleteDialog = () => {
     dialog.close();
   });
 
+  // Dialog se otevírá jen z události "submit", takže formToSubmit je tu vždy nastavený
   dialog.querySelector('[data-dialog-confirm]').addEventListener('click', () => {
-    if (formToSubmit) {
-      formToSubmit.submit(); // submit() už znovu nevyvolá událost "submit", dialog se tedy neotevře znovu
-    }
-  });
-
-  dialog.addEventListener('close', () => {
-    formToSubmit = null;
+    formToSubmit.submit(); // submit() už znovu nevyvolá událost "submit", dialog se tedy neotevře znovu
   });
 };
 
